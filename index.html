@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呦爸英语启蒙方案</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#243044;--muted:#68758a;--brand:#4267d5;--brand2:#6f87e8;--bg:#f4f7fc;--card:#fff;--line:#e5eaf3;--soft:#eef2ff;--green:#198565;--orange:#b96b19;--shadow:0 12px 32px rgba(35,55,95,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.6}
+header{background:linear-gradient(120deg,#344fb2,#7188e8);color:white;padding:42px 20px 38px;text-align:center}
+header h1{font-size:clamp(27px,5vw,40px);margin:0 0 9px;letter-spacing:1px}
+header p{margin:5px auto;max-width:760px;color:#edf0ff}
+.wechat{display:inline-flex;align-items:center;gap:12px;margin-top:17px;padding:9px 15px;border:1px solid #ffffff70;border-radius:12px;background:#ffffff18}
+.wechat strong{font-size:22px;letter-spacing:1px}
+.wechat button{border:0;border-radius:8px;padding:8px 12px;background:white;color:#344fb2;font-weight:700;cursor:pointer}
+main{max-width:1100px;margin:28px auto;padding:0 16px 60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:23px;margin-bottom:20px;box-shadow:var(--shadow)}
+h2{font-size:21px;margin:0 0 16px}
+h3{font-size:17px;margin:0 0 10px}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+select,input[type="number"]{width:100%;padding:12px 13px;border:1px solid #d9e0ed;border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
+button.primary{background:var(--brand);color:#fff;border:0;border-radius:11px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .15s}
+button.primary:hover{opacity:.92}
+button.secondary{background:#eef2ff;color:#334fb2;border:1px solid #dbe3ff;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:650}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.hint{color:var(--muted);font-size:13px;margin-top:10px}
+.hidden{display:none!important}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#f7f9fe;border:1px solid var(--line);padding:13px;border-radius:12px}
+.stat small{color:var(--muted);display:block;font-size:12px}
+.stat b{font-size:17px;color:var(--ink)}
+.notice{padding:13px 15px;border-radius:11px;background:#fff7eb;border:1px solid #f4dfbf;color:#805018;font-size:14px;margin:12px 0}
+.info-box{padding:13px 15px;border-radius:11px;background:#eef5ff;border:1px solid #cfe0ff;color:#26468a;font-size:14px;margin:12px 0}
+.daycard{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;background:white}
+.dayhead{padding:12px 16px;background:#f7f9fe;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.daybody{padding:14px 16px}
+.task{padding:10px 0;border-bottom:1px solid #edf0f5}
+.task:last-child{border-bottom:0}
+.tasktitle{font-weight:750;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;background:#eaf7f2;color:#167555;font-weight:600}
+.tag.audio{background:#eef2ff;color:#425bb6}
+.tag.warn{background:#fff2e3;color:#9a5a12}
+.sub{color:var(--muted);font-size:14px;margin-top:5px}
+.item-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.pill{background:#f5f7fc;border:1px solid #e1e7f3;border-radius:8px;padding:4px 10px;font-size:13.5px;color:#243044;font-weight:500}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0;padding:12px 14px;background:#f8faff;border-radius:12px;border:1px solid var(--line)}
+.toolbar select{width:auto;padding:8px 12px;font-size:14px}
+.upload-bar{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.qrbox{width:150px;height:150px;border:2px dashed #cbd4e5;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8390a5;font-size:13px;padding:12px;background:#fafbfe}
+footer{text-align:center;color:#8993a5;font-size:12px;padding:20px}
+@media(max-width:780px){
+  .formgrid,.summary{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .dayhead{align-items:flex-start;flex-direction:column}
+}
+@media print{
+  body{background:white}
+  .no-print,header .wechat,.formpanel,.toolbar{display:none!important}
+  main{margin:0;max-width:none}
+  .panel{box-shadow:none;break-inside:avoid}
+  .daycard{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>呦爸英语启蒙方案</h1>
+  <p>制定孩子自己的个性化、精细化英语启蒙方案</p>
+  <p>所有学习内容可在呦爸英语伴学营落地，添加微信了解和免费试用</p>
+  <div class="wechat"><span>微信号</span><strong id="wechatText">youba817</strong><button onclick="copyWechat()">一键复制</button></div>
+  <p id="copyMsg" style="font-size:12px;min-height:18px"></p>
+</header>
+
+<main>
+<section class="panel formpanel">
+  <h2>生成专属启蒙方案</h2>
+  <div class="formgrid">
+    <div>
+      <label for="age">孩子年龄</label>
+      <select id="age"></select>
+    </div>
+    <div>
+      <label for="level">目前英语水平</label>
+      <select id="level">
+        <option value="zero">零基础</option>
+        <option value="understand">能听懂，但是开不了口</option>
+        <option value="occasional">会偶尔有口语输出</option>
+        <option value="fluent">有大量、稳定的口语输出</option>
+      </select>
+    </div>
+    <div>
+      <label for="days">计划周期</label>
+      <select id="days"></select>
+    </div>
+  </div>
+  <div class="hint">
+    匹配规则：0—3岁统一匹配「0-3岁启蒙方案」；4—5岁和6—12岁中，零基础、能听懂不开嘴、偶尔有口语输出归入对应年龄「基础组」，有大量稳定口语输出归入对应年龄「进阶组」（11—12岁沿用6—10岁同水平方案）。
+  </div>
+  <div class="actions">
+    <button class="primary" onclick="generatePlan()">生成我的启蒙方案</button>
+    <button class="secondary" onclick="quickDays(30)">30天体验</button>
+    <button class="secondary" onclick="quickDays(90)">90天季度计划</button>
+    <button class="secondary" onclick="quickDays(180)">180天半年计划</button>
+    <button class="secondary" onclick="quickDays(365)">365天全年计划</button>
+  </div>
+  <div class="upload-bar">
+    <span id="dataSourceStatus">当前数据源：已内置 5 套基础启蒙方案完整规则（支持最高 365~400 天逐日精细排期）</span>
+    <div>
+      <input type="file" id="excelInput" accept=".xlsx,.xls" class="hidden" onchange="handleExcelUpload(event)">
+      <button class="secondary" style="padding:7px 12px;font-size:13px" onclick="document.getElementById('excelInput').click()">同步最新 Excel 方案表 (.xlsx)</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+      <div>
+        <h2 id="planTitle">你的英语启蒙方案</h2>
+        <div id="planDesc" class="sub"></div>
+      </div>
+      <div class="actions no-print" style="margin-top:0">
+        <button class="primary" onclick="exportCSV()">导出Excel（CSV）</button>
+        <button class="secondary" onclick="window.print()">打印 / 保存PDF</button>
+      </div>
+    </div>
+    <div class="summary" id="stats" style="margin-top:17px"></div>
+    <div id="planOverview" class="info-box" style="margin-top:14px"></div>
+  </div>
+
+  <div id="warnings" class="panel"></div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="margin:0">每日学习计划明细</h2>
+      <div class="toolbar no-print" style="margin:0">
+        <label for="weekFilter" style="margin:0;font-size:13px">查看范围：</label>
+        <select id="weekFilter" onchange="renderDayCards()"></select>
+      </div>
+    </div>
+    <div class="hint">按匹配的基础启蒙方案逐日生成，包含每日熏听时长、学习方式及具体书目/剧集编号。</div>
+    <div id="daysList"></div>
+  </div>
+
+  <div class="panel">
+    <h2>添加微信，了解呦爸英语伴学营</h2>
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div class="qrbox">微信二维码待补充<br>请替换为真实二维码图片</div>
+      <div>
+        <div style="color:var(--muted);font-size:14px">添加微信获取对应资源包与免费伴学试用</div>
+        <div style="font-size:25px;font-weight:800;letter-spacing:1px;margin:5px 0">youba817</div>
+        <button class="secondary no-print" onclick="copyWechat()">复制微信号</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>呦爸英语启蒙方案 · 课程计划仅供家庭启蒙安排参考</footer>
+
+<script>
+// 1. 5种基础启蒙方案核心规则引擎（严格对应《英语启蒙资源数据整理.xlsx》）
+const PLAN_META = {
+  A: {
+    key: "A",
+    sheetName: "0-3岁",
+    name: "0—3岁启蒙方案",
+    audioMinutes: 30,
+    maxDesignedDays: 365,
+    summary: "每日熏听 30 分钟；核心路线：Wow English 第1~5季 + SSS儿歌 Level 1~4 + Little Fox Level 1 + 小猪佩奇 第1季（看动画+磨耳朵）。"
+  },
+  B: {
+    key: "B",
+    sheetName: "4-5岁基础",
+    name: "4—5岁基础方案",
+    audioMinutes: 40,
+    maxDesignedDays: 366,
+    summary: "每日熏听 40 分钟；核心路线：RAZ AA~C级（配音） + Wow English 第1~5季（看动画） + 后期衔接牛津树美音版 1级（看动画+读绘本+配音）。"
+  },
+  C: {
+    key: "C",
+    sheetName: "4-5岁进阶",
+    name: "4—5岁进阶方案",
+    audioMinutes: 40,
+    maxDesignedDays: 400,
+    summary: "每日熏听 40 分钟；前期（1~120天）OPW 1~5级系统课 + 牛津树/丽声解码书拼读；后期（121~400天）衔接 RAZ D~F级（阅读+配音） + 牛津树 2~7级。"
+  },
+  D: {
+    key: "D",
+    sheetName: "6-10岁基础",
+    name: "6—12岁基础方案",
+    audioMinutes: 60,
+    maxDesignedDays: 398,
+    summary: "每日熏听 60 分钟；核心路线：RAZ AA~C级（每日3本配音） + 牛津树美音版 1~4级（看动画+阅读+配音） + Wow English 第1~4季 / 小猪佩奇 第1~8季（看动画）。"
+  },
+  E: {
+    key: "E",
+    sheetName: "6-10岁进阶",
+    name: "6—12岁进阶方案",
+    audioMinutes: 80,
+    maxDesignedDays: 375,
+    summary: "每日熏听 80 分钟；核心路线：RAZ I~Q级（每日2本阅读+录音） + 牛津树 6~9级 / Oxford Tree Tops 10级 + 章节书（内裤超人 → 神奇树屋 → 篷车少年 → 小屁孩日记 → 罗尔德达尔，每日3章阅读/听书）。"
+  }
+};
+
+// 5种基础方案的精准排期序列生成器（完全还原表格中每天的书目、集数、学习方式与滚动复习节奏）
+function buildBuiltInSchedule(planKey) {
+  const days = [];
+  const pad2 = n => String(n).padStart(2, "0");
+
+  // 辅助：展开多季/多级别资源池
+  function expandPool(seriesList) {
+    const arr = [];
+    for (const [prefix, count, padLen = 2] of seriesList) {
+      for (let i = 1; i <= count; i++) {
+        arr.push(`${prefix}${String(i).padStart(padLen, "0")}`);
+      }
+    }
+    return arr;
+  }
+
+  if (planKey === "A") {
+    // 0-3岁：365天，每天熏听30分钟，看动画
+    // 轨道1：Wow English 1-5季（33,33,33,32,33=164集），每天滚动2集（如Day1: 01,02; Day2: 02,03），第164天起衔接小猪佩奇第一季（52集）滚动2集
+    const wow = expandPool([
+      ["Wow English第一级", 33], ["Wow English第二级", 33],
+      ["Wow English第三级", 33], ["Wow English第四级", 32], ["Wow English第五级", 33]
+    ]);
+    const peppa = expandPool([["小猪佩奇第一季", 52], ["小猪佩奇第二季", 53]]);
+    const track1 = [...wow, ...peppa]; // 每天推进1集，展示 [i, i+1]
+
+    // 轨道2：SSS 1-4级（46,97,51,26=220集），每天滚动2集，之后接 Little Fox 第一级（共约160集）滚动2集
+    const sss = expandPool([
+      ["SSS第一级", 46], ["SSS第二级", 97], ["SSS第三级", 51], ["SSS第四级", 26]
+    ]);
+    const lf1 = expandPool([
+      ["Little Fox第一级Bird and Kip ", 25], ["Little Fox第一级Tire Town School ", 25],
+      ["Little Fox第一级Who Am I ", 25], ["Little Fox第一级Bat and Friends ", 30],
+      ["Little Fox第一级The Big Green Forest ", 45]
+    ]);
+    const track2 = [...sss, ...lf1];
+
+    for (let d = 1; d <= 365; d++) {
+      const idx = d - 1;
+      const items = [
+        [track1[idx], "看动画"],
+        [track1[idx + 1] || track1[0], "看动画"],
+        [track2[idx], "看动画"],
+        [track2[idx + 1] || track2[0], "看动画"]
+      ];
+      days.push({ day: d, audio: 30, items });
+    }
+  } else if (planKey === "B") {
+    // 4-5岁基础：366天，每天熏听40分钟
+    // 轨道1：RAZ AA(103), A(101), B(99), C(103) -> 每天推进1本，滚动配音2本（Day1: AA 01, 02）
+    const raz = expandPool([
+      ["RAZ-AA级 ", 103], ["RAZ-A级 ", 101], ["RAZ-B级 ", 99], ["RAZ-C级 ", 103]
+    ]);
+    // 轨道2：前318天 Wow English 1-5季（164集，每2天看2集滚动），之后衔接牛津树第一级（48本，每1天1本看动画+读绘本+配音）
+    const wow = expandPool([
+      ["Wow English第一级", 33], ["Wow English第二级", 33],
+      ["Wow English第三级", 33], ["Wow English第四级", 32], ["Wow English第五级", 33]
+    ]);
+    const ox1 = expandPool([["牛津树第一级 ", 48]]);
+
+    for (let d = 1; d <= 366; d++) {
+      const idx = d - 1;
+      const items = [
+        [raz[idx], "配音"],
+        [raz[idx + 1], "配音"]
+      ];
+      if (d <= 318) {
+        const wIdx = idx % (wow.length - 1);
+        items.push([wow[wIdx], "看动画"], [wow[wIdx + 1], "看动画"]);
+      } else {
+        const oIdx = (d - 319) % ox1.length;
+        items.push([ox1[oIdx], "看动画+读绘本+配音"]);
+      }
+      days.push({ day: d, audio: 40, items });
+    }
+  } else if (planKey === "C") {
+    // 4-5岁进阶：400天，每天熏听40分钟
+    // 阶段1（Day 1~152）：OPW 1~5级（26+32+30+32+32=152课，每天1课系统课程） + 解码书拼读（每2天1本）
+    const opw = expandPool([
+      ["OPW 1级 ", 26], ["OPW 2级 ", 32], ["OPW 3级 ", 30], ["OPW 4级 ", 32], ["OPW 5级 ", 32]
+    ]);
+    const phonics = expandPool([
+      ["牛津树解码书1级 ", 12], ["外研社丽声拼读故事会1级 ", 12],
+      ["牛津树解码书2级 ", 12], ["外研社丽声拼读故事会2级 ", 6],
+      ["牛津树解码书3级 ", 12], ["外研社丽声拼读故事会3级 ", 6],
+      ["牛津树解码书4级 ", 12], ["外研社丽声拼读故事会4级 ", 6]
+    ]);
+    // 阶段2（Day 153~400）：RAZ D(92), E(91), F(89) 滚动2本（阅读+配音） + 牛津树2~7级（每2天1本 看动画+阅读+配音）
+    const razDEF = expandPool([["RAZ-D级 ", 92], ["RAZ-E级 ", 91], ["RAZ-F级 ", 89]]);
+    const ox2to7 = expandPool([
+      ["牛津树第二级 ", 36], ["牛津树第三级 ", 30], ["牛津树第四级 ", 30],
+      ["牛津树第五级 ", 24], ["牛津树第六级 ", 21], ["牛津树第七级 ", 19]
+    ]);
+
+    for (let d = 1; d <= 400; d++) {
+      if (d <= 152) {
+        const pBook = phonics[Math.floor((d - 1) / 2) % phonics.length];
+        days.push({
+          day: d,
+          audio: 40,
+          items: [
+            [opw[d - 1], "系统课程"],
+            [pBook, "拼读"]
+          ]
+        });
+      } else {
+        const d2 = d - 153;
+        const oxBook = ox2to7[Math.floor(d2 / 2) % ox2to7.length];
+        days.push({
+          day: d,
+          audio: 40,
+          items: [
+            [razDEF[d2], "阅读+配音"],
+            [razDEF[d2 + 1], "阅读+配音"],
+            [oxBook, "看动画+阅读+配音"]
+          ]
+        });
+      }
+    }
+  } else if (planKey === "D") {
+    // 6-10岁基础（含11-12岁）：398天，每天熏听60分钟
+    // 轨道1：RAZ AA~C级（406本），每天推进1本，滚动3本配音（Day1: 01,02,03）
+    const raz = expandPool([
+      ["RAZ-AA级 ", 103], ["RAZ-A级 ", 101], ["RAZ-B级 ", 99], ["RAZ-C级 ", 103]
+    ]);
+    // 轨道2：牛津树美音版 1~4级（48+36+30+30=144本），每3天1本（看动画+阅读+配音）
+    const ox = expandPool([
+      ["牛津树（美音版）1级 ", 48], ["牛津树（美音版）2级 ", 36],
+      ["牛津树（美音版）3级 ", 30], ["牛津树（美音版）4级 ", 30]
+    ]);
+    // 轨道3：前164天 Wow English 第1~4季（131集）每日2集看动画；第165天起 小猪佩奇 第1~8季 每日2集看动画
+    const wow = expandPool([
+      ["Wow English 第1季 ", 33], ["Wow English 第2季 ", 33],
+      ["Wow English 第3季 ", 33], ["Wow English 第4季 ", 32]
+    ]);
+    const peppa = expandPool([
+      ["小猪佩奇 第1季 ", 52], ["小猪佩奇 第2季 ", 53], ["小猪佩奇 第3季 ", 52],
+      ["小猪佩奇 第4季 ", 52], ["小猪佩奇 第5季 ", 52], ["小猪佩奇 第6季 ", 52],
+      ["小猪佩奇 第7季 ", 65], ["小猪佩奇 第8季 ", 52]
+    ]);
+
+    for (let d = 1; d <= 398; d++) {
+      const idx = d - 1;
+      const oxBook = ox[Math.floor(idx / 3) % ox.length];
+      let anim1, anim2;
+      if (d <= 164) {
+        anim1 = wow[(idx * 2) % wow.length];
+        anim2 = wow[(idx * 2 + 1) % wow.length];
+      } else {
+        const pIdx = d - 165;
+        anim1 = peppa[(pIdx * 2) % peppa.length];
+        anim2 = peppa[(pIdx * 2 + 1) % peppa.length];
+      }
+      days.push({
+        day: d,
+        audio: 60,
+        items: [
+          [raz[idx], "配音"],
+          [raz[idx + 1], "配音"],
+          [raz[idx + 2], "配音"],
+          [oxBook, "看动画+阅读+配音"],
+          [anim1, "看动画"],
+          [anim2, "看动画"]
+        ]
+      });
+    }
+  } else if (planKey === "E") {
+    // 6-10岁进阶（含11-12岁）：375天，每天熏听80分钟
+    // 轨道1：RAZ I~Q级（87+87+90+85+81+82+86+78+91=767本），每天2本新书（阅读+录音）
+    const raz = expandPool([
+      ["RAZ-I级 ", 87], ["RAZ-J级 ", 87], ["RAZ-K级 ", 90],
+      ["RAZ-L级 ", 85], ["RAZ-M级 ", 81], ["RAZ-N级 ", 82],
+      ["RAZ-O级 ", 86], ["RAZ-P级 ", 78], ["RAZ-Q级 ", 91]
+    ]);
+    // 轨道2：前100天 牛津树美音版 6~9级(21+19+12+12=64本) + Oxford Tree Tops 10级(36本) = 100本，每天1本（阅读+录音）
+    const oxHigh = expandPool([
+      ["牛津树（美音版）6级 ", 21], ["牛津树（美音版）7级 ", 19],
+      ["牛津树（美音版）8级 ", 12], ["牛津树（美音版）9级 ", 12],
+      ["Oxford Tree Tops 10级 ", 36]
+    ]);
+    // 轨道3：章节书（内裤超人 -> 神奇树屋 -> 篷车少年 -> 小屁孩日记 -> 罗尔德达尔），每天3章（阅读/听书）
+    const chapters = expandPool([
+      ["内裤超人 1级 ", 22], ["内裤超人 2级 ", 24], ["内裤超人 3级 ", 25], ["内裤超人 4级 ", 25],
+      ["内裤超人 5级 ", 29], ["内裤超人 6级 ", 28], ["内裤超人 7级 ", 31], ["内裤超人 8级 ", 32],
+      ["内裤超人 9级 ", 34], ["内裤超人 10级 ", 28], ["内裤超人 11级 ", 4], ["内裤超人 12级 ", 4],
+      ["神奇树屋 Magic Tree House ", 39], ["神奇树屋 Merlin Missions ", 27],
+      ["篷车少年 1级 ", 13], ["篷车少年 2级 ", 15], ["篷车少年 3级 ", 16], ["篷车少年 4级 ", 15],
+      ["篷车少年 5级 ", 14], ["篷车少年 6级 ", 10], ["篷车少年 7级 ", 11], ["篷车少年 8级 ", 10],
+      ["小屁孩日记 1级 ", 11], ["小屁孩日记 2级 ", 31], ["小屁孩日记 3级 ", 41], ["小屁孩日记 4级 ", 38],
+      ["小屁孩日记 5级 ", 32], ["小屁孩日记 6级 ", 27], ["小屁孩日记 7级 ", 25], ["小屁孩日记 8级 ", 23],
+      ["小屁孩日记 9级 ", 7], ["小屁孩日记 10级 ", 17], ["小屁孩日记 11级 ", 21], ["小屁孩日记 12级 ", 8],
+      ["小屁孩日记 13级 ", 11], ["小屁孩日记 14级 ", 25],
+      ["罗尔德达尔 1级 ", 22], ["罗尔德达尔 2级 ", 21], ["罗尔德达尔 3级 ", 20], ["罗尔德达尔 4级 ", 27],
+      ["罗尔德达尔 5级 ", 31], ["罗尔德达尔 6级 ", 1], ["罗尔德达尔 7级 ", 15], ["罗尔德达尔 8级 ", 23],
+      ["罗尔德达尔 9级 ", 26], ["罗尔德达尔 10级 ", 7], ["罗尔德达尔 11级 ", 22], ["罗尔德达尔 12级 ", 6],
+      ["罗尔德达尔 13级 ", 29], ["罗尔德达尔 14级 ", 40], ["罗尔德达尔 15级 ", 16], ["罗尔德达尔 16级 ", 16],
+      ["罗尔德达尔 17级 ", 9], ["罗尔德达尔 18级 ", 12], ["罗尔德达尔 19级 ", 10]
+    ]);
+
+    for (let d = 1; d <= 375; d++) {
+      const idx = d - 1;
+      const items = [
+        [raz[idx * 2], "阅读+录音"],
+        [raz[idx * 2 + 1], "阅读+录音"]
+      ];
+      if (d <= 100) {
+        items.push([oxHigh[idx], "阅读+录音"]);
+      }
+      items.push(
+        [chapters[idx * 3], "阅读/听书"],
+        [chapters[idx * 3 + 1], "阅读/听书"],
+        [chapters[idx * 3 + 2], "阅读/听书"]
+      );
+      days.push({ day: d, audio: 80, items });
+    }
+  }
+  return days;
+}
+
+// 存储 5 套方案数据（支持直接加载本地 Excel 覆盖）
+const SCHEDULES = {
+  A: buildBuiltInSchedule("A"),
+  B: buildBuiltInSchedule("B"),
+  C: buildBuiltInSchedule("C"),
+  D: buildBuiltInSchedule("D"),
+  E: buildBuiltInSchedule("E")
+};
+
+// 支持直接导入《英语启蒙资源数据整理.xlsx》同步精确单元格数据
+function handleExcelUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+      const sheetMap = {
+        "0-3岁": "A",
+        "4-5岁基础": "B",
+        "4-5岁进阶": "C",
+        "6-10岁基础": "D",
+        "6-10岁进阶": "E"
+      };
+      let loadedCount = 0;
+      for (const [sheetName, key] of Object.entries(sheetMap)) {
+        if (!wb.Sheets[sheetName]) continue;
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1 });
+        const dayMap = new Map();
+        let curDay = null;
+        let curAudio = PLAN_META[key].audioMinutes;
+        let curMethod = "";
+        for (let r = 1; r < rows.length; r++) {
+          const row = rows[r];
+          if (!row || row.length === 0) continue;
+          if (row[0] !== undefined && row[0] !== null && String(row[0]).trim() !== "") {
+            curDay = parseInt(row[0], 10);
+          }
+          if (!curDay) continue;
+          const content = row[1] ? String(row[1]).trim() : "";
+          if (!content) continue;
+          if (row[2] !== undefined && row[2] !== null && String(row[2]).trim() !== "") {
+            curMethod = String(row[2]).trim();
+          }
+          if (row[3] !== undefined && row[3] !== null && String(row[3]).trim() !== "") {
+            curAudio = parseInt(row[3], 10) || curAudio;
+          }
+          if (!dayMap.has(curDay)) {
+            dayMap.set(curDay, { day: curDay, audio: curAudio, items: [] });
+          }
+          dayMap.get(curDay).items.push([content, curMethod]);
+        }
+        if (dayMap.size > 0) {
+          SCHEDULES[key] = Array.from(dayMap.values()).sort((a, b) => a.day - b.day);
+          PLAN_META[key].maxDesignedDays = SCHEDULES[key].length;
+          loadedCount++;
+        }
+      }
+      if (loadedCount > 0) {
+        document.getElementById("dataSourceStatus").textContent =
+          `已成功同步本地 Excel 文件（${file.name}），共更新 ${loadedCount} 套基础方案！`;
+        document.getElementById("dataSourceStatus").style.color = "#167555";
+        generatePlan();
+      } else {
+        alert("未在 Excel 中识别到「0-3岁」「4-5岁基础」等工作表，请检查表格名称。");
+      }
+    } catch (err) {
+      alert("读取 Excel 失败：" + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// 初始化下拉框
+const ageSelect = document.getElementById("age");
+for (let i = 0; i <= 12; i++) {
+  const o = document.createElement("option");
+  o.value = i;
+  o.textContent = i + "岁";
+  ageSelect.appendChild(o);
+}
+ageSelect.value = "4";
+
+const daysSelect = document.getElementById("days");
+for (let i = 7; i <= 400; i++) {
+  const o = document.createElement("option");
+  o.value = i;
+  o.textContent = i + "天";
+  daysSelect.appendChild(o);
+}
+daysSelect.value = "90";
+
+function quickDays(d) {
+  daysSelect.value = String(d);
+  generatePlan();
+}
+
+// 根据年龄与英语水平匹配 5 种基础方案之一
+function matchTemplateKey(age, level) {
+  if (age <= 3) return "A"; // 0-3岁
+  const isAdvanced = (level === "fluent"); // 只有“有大量、稳定的口语输出”进入进阶组
+  if (age <= 5) return isAdvanced ? "C" : "B"; // 4-5岁基础 / 4-5岁进阶
+  return isAdvanced ? "E" : "D"; // 6-12岁基础 / 6-12岁进阶
+}
+
+let generatedPlanRows = [];
+let currentPlanTitle = "";
+
+function generatePlan() {
+  const age = parseInt(document.getElementById("age").value, 10);
+  const level = document.getElementById("level").value;
+  const targetDays = parseInt(document.getElementById("days").value, 10);
+
+  const planKey = matchTemplateKey(age, level);
+  const meta = PLAN_META[planKey];
+  const baseSchedule = SCHEDULES[planKey];
+
+  const levelMap = {
+    zero: "零基础",
+    understand: "能听懂，但是开不了口",
+    occasional: "会偶尔有口语输出",
+    fluent: "有大量、稳定的口语输出"
+  };
+
+  currentPlanTitle = `${age}岁 · ${meta.name} · ${targetDays}天计划`;
+  document.getElementById("planTitle").textContent = currentPlanTitle;
+  document.getElementById("planDesc").textContent =
+    `孩子年龄：${age}岁 ｜ 当前水平：${levelMap[level]} ｜ 匹配基础方案：${meta.name}（${meta.sheetName}） ｜ 计划周期：${targetDays}天`;
+
+  // 统计摘要
+  const totalAudioHours = Math.round((meta.audioMinutes * targetDays) / 60 * 10) / 10;
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><small>匹配基础方案</small><b>${meta.name}</b></div>
+    <div class="stat"><small>每日要求熏听时长</small><b>${meta.audioMinutes} 分钟/天</b></div>
+    <div class="stat"><small>计划周期</small><b>${targetDays} 天（约 ${Math.ceil(targetDays / 7)} 周）</b></div>
+    <div class="stat"><small>周期累计熏听</small><b>约 ${totalAudioHours} 小时</b></div>
+  `;
+
+  document.getElementById("planOverview").innerHTML = `<b>方案核心路线说明：</b>${meta.summary}`;
+
+  // 构建目标天数的详细排期
+  generatedPlanRows = [];
+  for (let d = 1; d <= targetDays; d++) {
+    const cycleIndex = (d - 1) % baseSchedule.length;
+    const isReviewRound = d > baseSchedule.length;
+    const templateDay = baseSchedule[cycleIndex];
+
+    // 将同一天内相同“学习方式”的项目分组聚合，既清晰又保留完整明细
+    const groupedTasks = [];
+    for (const [content, method] of templateDay.items) {
+      const lastGroup = groupedTasks[groupedTasks.length - 1];
+      if (lastGroup && lastGroup.method === method) {
+        lastGroup.contents.push(content);
+      } else {
+        groupedTasks.push({ method, contents: [content] });
+      }
+    }
+
+    generatedPlanRows.push({
+      day: d,
+      week: Math.ceil(d / 7),
+      audio: templateDay.audio,
+      isReviewRound,
+      sourceDay: templateDay.day,
+      groupedTasks,
+      rawItems: templateDay.items
+    });
+  }
+
+  // 资源覆盖与注意事项提醒
+  const warnPanel = document.getElementById("warnings");
+  let warnHtml = `<h2>执行要点与资源周期提醒</h2>`;
+  if (age >= 11) {
+    warnHtml += `<div class="info-box">当前孩子 ${age} 岁，系统已按「6—10岁同水平基础方案」为您生成排期，如孩子日常学业时间紧张，可适当拆分每日阅读任务。</div>`;
+  }
+  if (targetDays > baseSchedule.length) {
+    warnHtml += `<div class="notice">您选择的计划周期（${targetDays}天）已超过「${meta.name}」首轮设计总天数（${baseSchedule.length}天）。第 ${baseSchedule.length + 1} 天起系统已自动为您开启<b>第二轮进阶精听与复习循环</b>，您也可以联系呦爸升级至下一阶段方案。</div>`;
+  } else {
+    warnHtml += `<p style="margin:6px 0;font-size:14px">当前「${meta.name}」完整方案共设计 <b>${baseSchedule.length} 天</b>，您选择的 <b>${targetDays} 天</b>处于首轮稳步推进期内，每日按推荐方式完成输入与输出即可。</p>`;
+  }
+  warnHtml += `<div class="hint">执行建议：熏听（${meta.audioMinutes}分钟/天）可利用早餐、洗漱、睡前或通勤碎片时间完成；看动画与阅读配音建议安排在孩子精力集中的固定时段。</div>`;
+  warnPanel.innerHTML = warnHtml;
+
+  // 构建范围筛选下拉框（方便查看任意周次）
+  const weekFilter = document.getElementById("weekFilter");
+  weekFilter.innerHTML = "";
+  const totalWeeks = Math.ceil(targetDays / 7);
+  if (targetDays <= 60) {
+    const optAll = document.createElement("option");
+    optAll.value = "all";
+    optAll.textContent = `全部 ${targetDays} 天（第 1~${totalWeeks} 周）`;
+    weekFilter.appendChild(optAll);
+  }
+  for (let w = 1; w <= totalWeeks; w++) {
+    const startD = (w - 1) * 7 + 1;
+    const endD = Math.min(w * 7, targetDays);
+    const opt = document.createElement("option");
+    opt.value = String(w);
+    opt.textContent = `第 ${w} 周（第 ${startD} ~ ${endD} 天）`;
+    weekFilter.appendChild(opt);
+  }
+  if (targetDays > 60) {
+    const optAll = document.createElement("option");
+    optAll.value = "all";
+    optAll.textContent = `显示全部 ${targetDays} 天（用于完整打印/浏览）`;
+    weekFilter.appendChild(optAll);
+    weekFilter.value = "1";
+  }
+
+  renderDayCards();
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderDayCards() {
+  const filterVal = document.getElementById("weekFilter").value;
+  const list = document.getElementById("daysList");
+  list.innerHTML = "";
+
+  const rowsToRender = filterVal === "all"
+    ? generatedPlanRows
+    : generatedPlanRows.filter(r => r.week === parseInt(filterVal, 10));
+
+  const frag = document.createDocumentFragment();
+  rowsToRender.forEach(r => {
+    const card = document.createElement("div");
+    card.className = "daycard";
+
+    let bodyHtml = "";
+    r.groupedTasks.forEach(g => {
+      const pillsHtml = g.contents.map(c => `<span class="pill">${c}</span>`).join("");
+      bodyHtml += `
+        <div class="task">
+          <div class="tasktitle">
+            <span>学习方式：${g.method}</span>
+            <span class="tag">${g.contents.length} 项内容</span>
+          </div>
+          <div class="item-pills">${pillsHtml}</div>
+        </div>
+      `;
+    });
+
+    bodyHtml += `
+      <div class="task">
+        <div class="tasktitle">
+          <span>日常熏听（磨耳朵）</span>
+          <span class="tag audio">${r.audio} 分钟</span>
+        </div>
+        <div class="sub">使用今日及近期已学动画/绘本/章节书音频进行日常熏听输入，巩固语音语调与词汇记忆。</div>
+      </div>
+    `;
+
+    const roundBadge = r.isReviewRound
+      ? `<span class="tag warn">第2轮复习（对应原方案第${r.sourceDay}天）</span>`
+      : `<span class="sub">第 ${r.week} 周 · 熏听 ${r.audio} 分钟</span>`;
+
+    card.innerHTML = `
+      <div class="dayhead">
+        <b>第 ${r.day} 天</b>
+        <div>${roundBadge}</div>
+      </div>
+      <div class="daybody">${bodyHtml}</div>
+    `;
+    frag.appendChild(card);
+  });
+
+  list.appendChild(frag);
+}
+
+function copyWechat() {
+  const msg = document.getElementById("copyMsg");
+  const done = () => { msg.textContent = "微信号 youba817 已复制，可以前往微信添加。"; };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText("youba817").then(done).catch(() => fallbackCopy());
+  } else {
+    fallbackCopy();
+  }
+  function fallbackCopy() {
+    const x = document.createElement("textarea");
+    x.value = "youba817";
+    document.body.appendChild(x);
+    x.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { msg.textContent = "请手动复制微信号：youba817"; }
+    x.remove();
+  }
+}
+
+function csvEscape(v) {
+  return '"' + String(v ?? "").replace(/"/g, '""') + '"';
+}
+
+function exportCSV() {
+  if (!generatedPlanRows.length) {
+    alert("请先生成启蒙方案");
+    return;
+  }
+  const lines = [
+    ["呦爸英语启蒙方案", currentPlanTitle],
+    ["伴学营微信号", "youba817"],
+    [],
+    ["天数", "周次", "学习内容", "学习方式", "每日熏听时长（分钟）", "阶段备注"]
+  ];
+
+  generatedPlanRows.forEach(r => {
+    r.rawItems.forEach((item, idx) => {
+      lines.push([
+        `第${r.day}天`,
+        `第${r.week}周`,
+        item[0],
+        item[1],
+        idx === 0 ? r.audio : "",
+        r.isReviewRound ? `第2轮复习(对应第${r.sourceDay}天)` : "首轮学习"
+      ]);
+    });
+  });
+
+  const csv = "\ufeff" + lines.map(row => row.map(csvEscape).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${currentPlanTitle.replace(/\s+/g, "")}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
